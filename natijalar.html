@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Natijalar jadvali — smartbsb.uz</title>
-<link rel="icon" href="logo-96.png">
+<link rel="icon" href="fav-96.png">
 <script>/* rejim: kabinet bilan umumiy (smartbsb_theme) */try{var t=localStorage.getItem('smartbsb_theme')||'auto',h=new Date().getHours(),d=t==='dark'||(t==='auto'&&(matchMedia('(prefers-color-scheme: dark)').matches||h>=19||h<7));if(d)document.documentElement.classList.add('dark')}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -197,14 +197,14 @@ a.logo{text-decoration:none}a.logo:hover{text-decoration:none}
       <input id="code" class="codein" placeholder="NJ-XXXX-XXXX" maxlength="14" autocomplete="off">
       <button id="act">Faollashtirish</button>
       <ol class="steps">
-        <li>Kod olish uchun <a href="https://t.me/volumes_analysis" target="_blank" rel="noopener">@volumes_analysis</a> ga yozing.</li>
+        <li>Kod olish uchun <a href="https://t.me/smartbsbuz" target="_blank" rel="noopener">@smartbsbuz</a> ga yozing.</li>
         <li>To'lovdan keyin sizga kod yuboriladi.</li>
         <li>Kodni shu yerga kiriting — bo'lim darhol ochiladi.</li>
       </ol>
       <p class="mut" style="margin-top:14px"><a href="#" id="sw">Boshqa Telegram akkaunt bilan kirish</a></p>
     </div>
     <div id="msg" class="err"></div>
-    <p class="mut" style="margin-top:16px">Kira olmayapsizmi? <a href="https://t.me/volumes_analysis" target="_blank" rel="noopener">@volumes_analysis</a> ga yozing. · <a href="kabinet.html">Kabinet</a></p>
+    <p class="mut" style="margin-top:16px">Kira olmayapsizmi? <a href="https://t.me/smartbsbuz" target="_blank" rel="noopener">@smartbsbuz</a> ga yozing. · <a href="kabinet.html">Kabinet</a></p>
   </div>
 </div>
 <div id="app"></div>
@@ -230,7 +230,7 @@ function view(v,msg){
     s.setAttribute('data-telegram-login',BOT);s.setAttribute('data-size','large');s.setAttribute('data-userpic','false');s.setAttribute('data-auth-url',location.origin+location.pathname);$('tgw').appendChild(s)}
   if(v==='code'){
     const ended=ME.until&&Date.parse(ME.until)<=Date.now();
-    $('hi').innerHTML='Salom, <b>'+esc(ME.name||'')+'</b>! '+(ended?'Obunangiz muddati tugagan. Yangi kodni kiriting:':'Obuna kodingizni kiriting:');
+    $('hi').innerHTML=(ME.name?'Salom, <b>'+esc(ME.name)+'</b>! ':'Salom! ')+(ended?'Obunangiz muddati tugagan. Yangi kodni kiriting:':'Obuna kodingizni kiriting:');
     setTimeout(()=>$('code').focus(),50);
   }
 }
@@ -272,7 +272,7 @@ $('act').onclick=async()=>{
   let r;try{r=await api('activate',{code:c})}catch(e){$('act').disabled=false;if(e.message!=='auth')say('Aloqa xatosi');return}
   $('act').disabled=false;
   if(r.ok){say('Faollashtirildi! '+uzDate(r.until)+' gacha.',true);setTimeout(start,700);return}
-  say({bad_code:'Bunday kod topilmadi. Kodni tekshirib qayta kiriting.',taken:'Bu kod boshqa foydalanuvchiga tegishli. Kod olish uchun @volumes_analysis ga yozing.',expired:'Bu kodning muddati tugagan. Yangi kod oling.'}[r.reason]||'Faollashtirib bo‘lmadi');
+  say({bad_code:'Bunday kod topilmadi. Kodni tekshirib qayta kiriting.',taken:'Bu kod boshqa foydalanuvchiga tegishli. Kod olish uchun @smartbsbuz ga yozing.',expired:'Bu kodning muddati tugagan. Yangi kod oling.'}[r.reason]||'Faollashtirib bo‘lmadi');
 };
 $('code').onkeydown=e=>{if(e.key==='Enter')$('act').onclick()};
 $('sw').onclick=e=>{e.preventDefault();T.set('');view('in')};

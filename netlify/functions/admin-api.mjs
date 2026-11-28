@@ -8,11 +8,13 @@
 //   GET  ?part=tkcodes | tkaccts      -> token kodlari | o'qituvchilar balansi
 //   GET  ?part=tkacct&id=<telegramId> -> bitta o'qituvchi (token tarixi bilan)
 //   POST ?part=tkgen {n, count} · tkrevoke {code} · tkgive {id, n, why}
+//   POST ?part=botsetup                -> Telegram botni shu saytga ulash (webhook, buyruqlar, menyu tugmasi)
 import {APP} from './lib/admin-app.mjs';
 import {isAdmin} from './lib/admin-auth.mjs';
 import {json, readAll, store} from './lib/counter.mjs';
 import {generate, listCodes, release} from './lib/subs.mjs';
 import * as T from './lib/tokens.mjs';
+import {setup as botSetup} from './lib/bot.mjs';
 
 export default async (req) => {
   if (!process.env.STATS_KEY) return json({ok: false, reason: 'config'}, 500);
@@ -30,6 +32,10 @@ export default async (req) => {
     return json({ok: true, days, devices});
   }
   if (part === 'codes') return json({ok: true, codes: await listCodes()});
+  if (req.method === 'POST' && part === 'botsetup') {
+    if (!process.env.BOT_TOKEN) return json({ok: false, reason: 'no_bot_token'});
+    return json(await botSetup(new URL(req.url).origin));
+  }
   if (req.method === 'POST' && part === 'gen') {
     const days = [31, 92, 366].includes(+body.days) ? +body.days : 31;
     const count = Math.min(50, Math.max(1, Math.floor(+body.count || 1)));

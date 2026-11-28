@@ -2,7 +2,7 @@
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kabinet — smartbsb.uz</title>
-<link rel="icon" href="logo-96.png">
+<link rel="icon" href="fav-96.png">
 <script>/* rejim: avto (kunduz yorug', kechasi yoki tizim qorong'i bo'lsa qorong'i) / yorug' / qorong'i */try{var t=localStorage.getItem('smartbsb_theme')||'auto',h=new Date().getHours(),d=t==='dark'||(t==='auto'&&(matchMedia('(prefers-color-scheme: dark)').matches||h>=19||h<7));if(d)document.documentElement.classList.add('dark')}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js" integrity="sha512-dlPw+ytv/6JyepmelABrgeYgHI0O+frEwgfnPdXDTOIZz+eDgfW07QXG02/O8COfivBdGNINy+Vex+lYmJ5rxw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -108,6 +108,24 @@ a.nv{text-decoration:none;box-sizing:border-box}
 @keyframes tgfly{0%,55%,100%{transform:translate(0,0) rotate(0)}70%{transform:translate(3px,-2px) rotate(-8deg)}85%{transform:translate(-1px,1px) rotate(2deg)}}
 @keyframes qbob{0%,100%{transform:translateY(0) rotate(0);box-shadow:0 0 0 0 rgba(253,224,71,.6)}30%{transform:translateY(-3px) rotate(-12deg)}60%{transform:translateY(0) rotate(10deg);box-shadow:0 0 0 7px rgba(253,224,71,0)}80%{transform:rotate(0)}}
 .nv .tag{margin-left:auto;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:8.5px;letter-spacing:.12em;border-radius:99px;padding:2px 6px;background:var(--y);color:var(--deep)}
+/* O'qituvchilar guruhi: kartochka (ytc asosida, ko'k) va bir martalik taklif */
+.ytc.tgc{background:linear-gradient(100deg,rgba(29,143,224,.14),rgba(29,143,224,.03) 60%);border-color:rgba(29,143,224,.3)}
+.ytc.tgc:hover{border-color:rgba(29,143,224,.6);box-shadow:0 10px 26px rgba(29,143,224,.2)}
+.ytc.tgc .ytgo{background:#1d8fe0;box-shadow:0 4px 14px rgba(29,143,224,.35)}
+.grpn{position:fixed;left:50%;bottom:80px;z-index:72;transform:translate(-50%,20px);opacity:0;display:flex;align-items:center;gap:12px;width:min(520px,calc(100vw - 28px));padding:12px 12px 12px 14px;border-radius:16px;background:var(--card,#fff);color:var(--ink);border:1px solid rgba(29,143,224,.35);box-shadow:0 22px 44px -16px rgba(22,10,82,.55);transition:opacity .25s,transform .25s}
+.grpn.on{opacity:1;transform:translate(-50%,0)}
+.grpn .gtx{flex:1;min-width:0;font-size:13px;line-height:1.35;color:var(--gray)}.grpn .gtx b{display:block;font-size:14px;color:var(--ink)}
+.grpn .tgb{flex-shrink:0;background:#1d8fe0!important;color:#fff!important;border:0!important;text-decoration:none}
+.grpn .gx{flex-shrink:0;display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:9px;background:transparent;color:var(--gray);cursor:pointer}.grpn .gx:hover{background:rgba(127,127,127,.12)}
+.grpl{display:flex;align-items:center;gap:6px;font-size:13px}.grpl a{color:#1d8fe0;font-weight:700}
+@media(max-width:820px){.grpn{bottom:140px}}
+@media(max-width:480px){.grpn{flex-wrap:wrap}.grpn .gtx{flex-basis:calc(100% - 90px)}.grpn .tgb{flex:1;justify-content:center}}
+/* CHSB rejimida narx belgisi 2 token */
+.tools .tkn.t2{display:none}.tools:has(#pdf:not([style*="none"])) .tkn.t2{display:inline-flex}.tools:has(#pdf:not([style*="none"])) .tkn.t1{display:none}
+/* Excel tugmasi yopiq (XL_OPEN=false) */
+.btn.xlk{opacity:.6;cursor:not-allowed}.btn.xlk .ti{filter:grayscale(1)}
+.xtag{margin-left:6px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(234,179,8,.14);color:#a16207;box-shadow:inset 0 0 0 1px rgba(234,179,8,.45);white-space:nowrap}
+html.dark .xtag{color:#fde68a}
 /* «Tez kunda» (yopiq bo'lim): bir qatorda, nozik oltin ramka */
 .nv[data-v="hb"]{line-height:1.2}
 .nv[data-v="hb"] .tag{flex-shrink:0;white-space:nowrap;font-family:Inter,system-ui,sans-serif;font-size:9px;font-weight:700;letter-spacing:0;padding:2px 6px 2px 5px;margin-left:6px;background:rgba(253,224,71,.1);color:#fde68a;box-shadow:inset 0 0 0 1px rgba(253,224,71,.45);display:inline-flex;align-items:center;gap:3px}
@@ -648,7 +666,7 @@ html.dark .oyn button.yes,html.dark .onum button.sel{background:var(--ind)!impor
             <button class="btn g sm ic-l" type="button" id="xl2" style="display:none"><span class="ti s c-xls" data-li="file-spreadsheet"></span>Excel (tahlil)</button>
             <button class="btn g sm ic-l" type="button" id="pdfj"><span class="ti s c-pdf" data-li="file-text"></span>PDF (jadval)</button>
             <button class="btn g sm ic-l" type="button" id="pdft"><span class="ti s c-pdf" data-li="chart-column"></span>PDF (tahlil)</button>
-            <span class="tkn"><span class="lic" data-li="zap"></span>1 fayl = 1 token</span>
+            <span class="tkn t1"><span class="lic" data-li="zap"></span>1 fayl = 1 token</span><span class="tkn t2"><span class="lic" data-li="zap"></span>CHSB PDF = 2 token</span>
             <span class="sp"></span>
             <button class="btn g sm" type="button" id="cl"><span class="lic" data-li="eraser"></span>Ballarni tozalash</button>
             <button class="btn g sm dn" type="button" id="cl2" title="Barcha o'quvchilar va ballarni o'chirish"><span class="lic" data-li="trash-2"></span>Jadvalni tozalash</button>
@@ -690,7 +708,7 @@ html.dark .oyn button.yes,html.dark .onum button.sel{background:var(--ind)!impor
 <h3>Excelni yuklash uchun obuna bo'ling</h3>
 <p class="hint" style="font-size:13px">Yuklash bepul. Buning uchun Telegram guruhimizga a'zo bo'lish kerak: yangi shakllar, yangilanishlar va savollarga javob shu yerda.</p>
 <div class="note w"><span class="lic" data-li="shield-check"></span><div>Telegram so‘rovida <b>smartbsb.uz</b> yozilganini tekshiring. Biz hech qachon SMS kod, parol yoki QR kod so‘ramaymiz.</div></div>
-<a class="btn p w" href="https://t.me/BSBCHSB_Hisobot" target="_blank" rel="noopener noreferrer">Guruhga o'tish</a>
+<a class="btn p w" href="https://t.me/smartbsb" target="_blank" rel="noopener noreferrer">Guruhga o'tish</a>
 <div id="tgw" style="margin:14px 0 6px;min-height:42px;text-align:center"></div>
 <p id="gm" class="hint" style="min-height:18px;text-align:center"></p>
 <div class="row"><button class="btn g" type="button" id="gc">Bekor qilish</button></div>
@@ -1511,7 +1529,8 @@ function vHome(c){
   +'<div class="grid c21 mt"><div class="card pad"><div class="ch">'+tile('users','c-cls','s')+'<div><h3>Mening sinflarim</h3><small>Shu kompyuterda saqlangan</small></div><span class="sp"></span><button type="button" class="btn soft sm" data-v="cls">Barchasi'+ic('chevron-right')+'</button></div>'
    +clsSorted(c).slice(0,5).map(x=>{const d=dOf(c,x),on=x.id===c.act;return '<div class="lst">'+tile('graduation-cap',on?'c-bsb':'c-cls','s')+'<b>'+esc(clsName(d))+'</b>'+(on?'<span class="pill g">OCHIQ</span>':'')+'<span class="r">BSB '+nOf(d,'bsb')+' · CHSB '+nOf(d,'chsb')+' o‘quvchi</span>'+(on?'':'<button type="button" class="btn g sm" data-cid="'+x.id+'">Ochish</button>')+'</div>'}).join('')+(c.list.length>5?'<button type="button" class="btn soft sm w mt" data-v="cls">Yana '+(c.list.length-5)+' ta sinf — barchasini ko‘rish'+ic('chevron-right')+'</button>':'')
   +'</div>'+privCard()+'</div>'
-  +'<a class="card ytc mt" href="'+YT+'" target="_blank" rel="noopener noreferrer"><span class="ytbox"><svg class="yti" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11.2 5.6v8.8l7.6-4.4z" fill="#fff"/></svg></span><div><h3>Video qo‘llanma</h3><small>Saytdan qanday foydalanishni videoda ko‘ring — YouTube’da ochiladi</small></div><span class="sp"></span><span class="ytgo">Ko‘rish'+li('arrow-right')+'</span></a>';
+  +'<a class="card ytc mt" href="'+YT+'" target="_blank" rel="noopener noreferrer"><span class="ytbox"><svg class="yti" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11.2 5.6v8.8l7.6-4.4z" fill="#fff"/></svg></span><div><h3>Video qo‘llanma</h3><small>Saytdan qanday foydalanishni videoda ko‘ring — YouTube’da ochiladi</small></div><span class="sp"></span><span class="ytgo">Ko‘rish'+li('arrow-right')+'</span></a>'
+  +'<a class="card ytc tgc mt" data-grp="1" href="'+GRP+'" target="_blank" rel="noopener noreferrer">'+tile('send','c-tg','l')+'<div><h3>O‘qituvchilar guruhi</h3><small>Savol-javob, yangiliklar va qo‘llanmalar — Telegram guruhimizga qo‘shiling</small></div><span class="sp"></span><span class="ytgo">Qo‘shilish'+li('arrow-right')+'</span></a>';
 }
 const privCard=()=>'<div class="card pad priv"><div class="ch">'+tile('shield-check','c-dg','l')+'<div><h3>Ma’lumotlaringiz xavfsiz</h3><small>Shu kompyuterda saqlanadi</small></div></div>'
   +'<ul class="pvl"><li class="ok">'+ic('circle-check')+'<span>O‘quvchilar <b>ismlari va ballari faqat shu brauzerda</b> saqlanadi.</span></li>'
@@ -1564,7 +1583,15 @@ function setOne(i,val){const r=U.ci;
 
 
 /* ---------- Tokenlar: 1 yuklangan fayl = 1 token (balans serverda) ---------- */
-const FN='/.netlify/functions/',BOT='smartbsbuzbot',BUY='https://t.me/volumes_analysis';
+const FN='/.netlify/functions/',BOT='smartbsbuzbot',BUY='https://t.me/smartbsbuz';
+/* O'qituvchilar guruhi (2026-11-25): bosh sahifada kartochka + har fayldan keyin taklif; «Qo'shilish» bosilgach (smartbsb_grp) boshqa chiqmaydi */
+const GRP='https://t.me/smartbsb',GRPK='smartbsb_grp';
+const grpSeen=()=>{try{return !!localStorage.getItem(GRPK)}catch(e){return true}},grpDone=()=>{try{localStorage.setItem(GRPK,'1')}catch(e){}};
+function grpAsk(){if(grpSeen()||document.getElementById('grpn'))return;const d=document.createElement('div');d.id='grpn';d.className='grpn';d.setAttribute('role','dialog');d.setAttribute('aria-label','O‘qituvchilar guruhi');
+  d.innerHTML=tile('send','c-tg','s')+'<div class="gtx"><b>Fayl tayyor!</b><span>Hamkasblar bilan savol-javob va yangiliklar uchun guruhimizga qo‘shiling.</span></div><a class="btn tgb sm" data-grp="1" href="'+GRP+'" target="_blank" rel="noopener noreferrer">Qo‘shilish</a><button type="button" class="gx" aria-label="Yopish">'+li('x',2.4)+'</button>';
+  document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));const close=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),250)};
+  d.querySelector('.gx').addEventListener('click',close);d.querySelector('[data-grp]').addEventListener('click',()=>setTimeout(close,300));setTimeout(()=>{if(d.isConnected)close()},20000)}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-grp]');if(!a)return;grpDone();if(TGA.w&&TGA.w.openTelegramLink){e.preventDefault();TGA.w.openTelegramLink(GRP)}});
 const TK={get:()=>{try{return localStorage.getItem('ntok')||''}catch(e){return''}},set:v=>{if(wiped)return;try{v?localStorage.setItem('ntok',v):localStorage.removeItem('ntok')}catch(e){}},bal:null,name:'',log:[]};
 /* Telegram Mini App: faqat bot ichida ochilganda ishlaydi. Oddiy brauzerda TGA.on=false — hech narsa o'zgarmaydi. */
 /* ikki shart: manzilda Telegram ma'lumoti BOR va sahifa haqiqatan Telegram ilovasi ichida (telefon/kompyuter ilovasi yoki web.telegram.org oynasi) */
@@ -1595,9 +1622,9 @@ function tkOpen(k,extra){
   const codeBox='<div class="codein"><input class="inp" id="codein" placeholder="TK-XXXX-XXXX" maxlength="14" autocomplete="off" spellcheck="false"><button class="btn p" type="button" data-act="redeem">Faollashtirish</button></div><div class="hint" id="codemsg">&nbsp;</div>';
   const H={
     login:()=>tile('send','c-tg','l')+'<h3>Telegram orqali kirish</h3><p>Ball kiritish va hisoblash bepul. Faylni (PDF yoki Excel) yuklab olish uchun kiring: parol kerak emas, birinchi kirishda <b>5 ta token sovg‘a</b> — 5 ta fayl.</p>'+warn+'<div id="tkw" class="tkw"></div><div class="row"><button class="btn g" type="button" data-act="tkclose">Keyinroq</button></div>',
-    empty:()=>tile('zap','c-or','l')+'<h3>'+((+extra||1)>1&&TK.bal>0?'Token yetmaydi':'Token tugadi')+'</h3><p>'+((+extra||1)>1?'Sifat tahlilini yuklab olish uchun <b>'+(+extra)+' token</b> kerak, sizda <b>'+(+TK.bal||0)+'</b> ta.':'Faylni yuklab olish uchun 1 token kerak.')+' Token sotib olish uchun Telegramda yozing: paketni aytasiz, to‘lovdan keyin sizga kod yuboriladi.</p>'+codeBox+'<div class="row"><button class="btn g" type="button" data-act="tkclose">Yopish</button><a class="btn y" href="'+BUY+'" target="_blank" rel="noopener noreferrer">'+ic('tg')+'Token sotib olish</a></div>',
+    empty:()=>tile('zap','c-or','l')+'<h3>'+((+extra||1)>1&&TK.bal>0?'Token yetmaydi':'Token tugadi')+'</h3><p>'+((+extra||1)>1?'Bu faylni yuklab olish uchun <b>'+(+extra)+' token</b> kerak, sizda <b>'+(+TK.bal||0)+'</b> ta.':'Faylni yuklab olish uchun 1 token kerak.')+' Token sotib olish uchun Telegramda yozing: paketni aytasiz, to‘lovdan keyin sizga kod yuboriladi.</p>'+codeBox+'<div class="row"><button class="btn g" type="button" data-act="tkclose">Yopish</button><a class="btn y" href="'+BUY+'" target="_blank" rel="noopener noreferrer">'+ic('tg')+'Token sotib olish</a></div>',
     code:()=>tile('key-round','c-bsb','l')+'<h3>Kod kiritish</h3><p>Telegramda olgan kodingizni yozing. Kod bir marta ishlaydi.</p>'+codeBox+'<div class="row"><button class="btn g" type="button" data-act="tkclose">Yopish</button><a class="btn soft" href="'+BUY+'" target="_blank" rel="noopener noreferrer">'+ic('tg')+'Token sotib olish</a></div>',
-    gift:()=>tile('gift','c-nj','l')+'<h3>Xush kelibsiz'+(TK.name?', '+esc(TK.name):'')+'!</h3><p>Sizga <b>'+(+extra||5)+' ta token</b> sovg‘a qilindi. 1 ta yuklangan fayl = 1 token, Sifat tahlili = 5 token. Ball kiritish va hisoblash har doim bepul.</p><div class="row"><button class="btn y" type="button" data-act="tkclose">Boshlash</button></div>',
+    gift:()=>tile('gift','c-nj','l')+'<h3>Xush kelibsiz'+(TK.name?', '+esc(TK.name):'')+'!</h3><p>Sizga <b>'+(+extra||5)+' ta token</b> sovg‘a qilindi. 1 ta yuklangan fayl = 1 token, CHSB tahlil PDF = 2 token, Sifat tahlili = 5 token. Ball kiritish va hisoblash har doim bepul.</p><div class="row"><button class="btn y" type="button" data-act="tkclose">Boshlash</button></div>',
     msg:()=>extra||''};
   tkb.innerHTML=H[k]();tkm.style.display='flex';
   if(k==='login'){const sc=document.createElement('script');sc.async=true;sc.src='https://telegram.org/js/telegram-widget.js?22';
@@ -1622,9 +1649,9 @@ function tkLogout(){ask('Hisobdan chiqilsinmi? Sinflaringiz va ballar shu kompyu
 DL={save:async o=>{
   const no=()=>{const e=new Error('declined');e.code='declined';return e};
   if(!TK.get()){tkOpen('login');throw no()}
-  const kind=/^Sifat_tahlili/i.test(o.filename)?'sifat':/^BSB_CHSB_hisobot/i.test(o.filename)?'hisobot':'file';
+  const kind=/^Sifat_tahlili/i.test(o.filename)?'sifat':/^BSB_CHSB_hisobot/i.test(o.filename)?'hisobot':/_CHSB_tahlil\.pdf$/i.test(o.filename)?'chsb':'file';
   let r;try{r=await tkApi('spend',{what:o.filename,kind})}catch(e){toast("Aloqa xatosi: internetni tekshirib qayta urinib ko'ring");throw no()}
-  if(r.ok){tkSet(r);if(TGA.w){TGA.last={o,r};tgSend();return}await webSave.save(o);setTimeout(()=>toast2('Fayl saqlandi · '+(+r.cost||1)+' token sarflandi, qoldi: <b>'+(+r.bal)+'</b>'),50);return}
+  if(r.ok){tkSet(r);if(TGA.w){TGA.last={o,r};tgSend();return}await webSave.save(o);setTimeout(()=>toast2('Fayl saqlandi · '+(+r.cost||1)+' token sarflandi, qoldi: <b>'+(+r.bal)+'</b>'),50);setTimeout(grpAsk,1500);return}
   if(r.reason==='empty'){tkSet(r);tkOpen('empty',+r.need||1);throw no()}
   if(r.reason==='auth'){tkOpen('login');throw no()}
   toast("Server hozir javob bermayapti. Birozdan keyin urinib ko'ring");throw no()}};
@@ -1635,14 +1662,14 @@ async function tgSend(){const L=TGA.last;if(!L)return;const o=L.o,r=L.r;
   for(let i=0;i<u8.length;i+=0x8000)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));
   let j;try{j=await tkApi('send',{name:o.filename,data:btoa(bin)})}catch(e){j={}}
   if(j.ok){TGA.last=null;try{track(o.filename)}catch(e){}
-    tkOpen('msg',tile('circle-check','c-dg','l')+'<h3>Fayl chatga yuborildi</h3><p><b>'+esc(o.filename)+'</b> bot bilan chatingizda turibdi. '+(+r.cost||1)+' token sarflandi, qoldi: <b>'+(+r.bal)+'</b>.</p>'+okBtn);return}
+    tkOpen('msg',tile('circle-check','c-dg','l')+'<h3>Fayl chatga yuborildi</h3><p><b>'+esc(o.filename)+'</b> bot bilan chatingizda turibdi. '+(+r.cost||1)+' token sarflandi, qoldi: <b>'+(+r.bal)+'</b>.</p>'+(grpSeen()?'':('<p class="grpl">'+ic('users')+'Hamkasblar bilan savol-javob uchun <a data-grp="1" href="'+GRP+'" target="_blank" rel="noopener noreferrer">guruhimizga qo‘shiling</a>.</p>'))+okBtn);return}
   if(j.reason==='auth')return;
   const big=j.reason==='size';
   const why=j.reason==='blocked'?'Bot sizga yoza olmadi: botda <b>Start</b> tugmasini bosing, keyin qayta yuboring.':big?'Fayl Telegram orqali yuborish uchun juda katta.':'Yuborib bo‘lmadi. Internetni tekshirib qayta urinib ko‘ring.';
   tkOpen('msg','<h3>Fayl yuborilmadi</h3><p>'+why+' Token qayta olinmaydi.</p><div class="row"><button class="btn g" type="button" data-act="tgdl">Shu yerda saqlash</button>'+(big?'':'<button class="btn y" type="button" data-act="tgresend">Qayta yuborish</button>')+'</div>')}
 function vTok(){
-  if(!TK.get())return '<div class="card pad lockv">'+tile('zap','c-nj','l')+'<h3>Tokenlar</h3><p>Ball kiritish, hisoblash va natijani ko‘rish bepul. Har bir yuklangan fayl (PDF yoki Excel) — 1 token, Sifat tahlili — 5 token. Telegram orqali kirsangiz, <b>5 ta token sovg‘a</b> qilinadi.</p><button class="btn y" type="button" data-act="login">'+ic('tg')+'Telegram orqali kirish</button></div>';
-  return '<div class="grid c21"><div class="bal"><div class="mono" style="color:rgba(255,255,255,.6)">BALANS'+(TK.name?' · '+esc(TK.name).toUpperCase():'')+'</div><div class="big">'+(TK.bal==null?(TK.err?'—':'…'):TK.bal)+'<small>token</small></div><p>1 token = 1 ta yuklangan fayl (PDF yoki Excel). Sifat tahlili — 5 token. Ball kiritish, hisoblash va natijani ko‘rish bepul.</p><div class="row2"><a class="btn y" href="'+BUY+'" target="_blank" rel="noopener noreferrer">'+ic('tg')+'Token sotib olish</a><button class="btn glass" type="button" data-act="logout">'+ic('log-out')+'Chiqish</button></div></div>'
+  if(!TK.get())return '<div class="card pad lockv">'+tile('zap','c-nj','l')+'<h3>Tokenlar</h3><p>Ball kiritish, hisoblash va natijani ko‘rish bepul. Har bir yuklangan fayl (PDF yoki Excel) — 1 token, CHSB tahlil PDF — 2 token, Sifat tahlili — 5 token. Telegram orqali kirsangiz, <b>5 ta token sovg‘a</b> qilinadi.</p><button class="btn y" type="button" data-act="login">'+ic('tg')+'Telegram orqali kirish</button></div>';
+  return '<div class="grid c21"><div class="bal"><div class="mono" style="color:rgba(255,255,255,.6)">BALANS'+(TK.name?' · '+esc(TK.name).toUpperCase():'')+'</div><div class="big">'+(TK.bal==null?(TK.err?'—':'…'):TK.bal)+'<small>token</small></div><p>1 token = 1 ta yuklangan fayl (PDF yoki Excel). CHSB tahlil PDF — 2 token, Sifat tahlili — 5 token. Ball kiritish, hisoblash va natijani ko‘rish bepul.</p><div class="row2"><a class="btn y" href="'+BUY+'" target="_blank" rel="noopener noreferrer">'+ic('tg')+'Token sotib olish</a><button class="btn glass" type="button" data-act="logout">'+ic('log-out')+'Chiqish</button></div></div>'
   +'<div class="card pad"><div class="ch">'+tile('key-round','c-nj','s')+'<div><h3>Kod kiritish</h3><small>Telegramda olgan kodingiz · bir marta ishlaydi</small></div></div><div class="codein"><input class="inp" id="codein" placeholder="TK-XXXX-XXXX" maxlength="14" autocomplete="off" spellcheck="false"><button class="btn p" type="button" data-act="redeem">Faollashtirish</button></div><div class="hint" id="codemsg">Token sotib olish: Telegramda yozasiz → to‘lov → kod olasiz → shu yerga yozasiz.</div></div></div>'
   +'<div class="card pad mt"><div class="ch">'+tile('history','c-bsb','s')+'<div><h3>Tarix</h3><small>Oxirgi 30 ta amal</small></div></div>'
   +(TK.log.length?TK.log.map(l=>'<div class="lst">'+tile(l.d>0?'plus':'download',l.d>0?'c-dg':'c-pdf','s')+'<div>'+esc(l.w)+'<div class="hint" style="margin:0">'+esc(uzD(l.t))+'</div></div><b class="r" style="color:'+(l.d>0?'var(--ok)':'var(--bad)')+';font-size:14px">'+(l.d>0?'+':'')+(+l.d)+'</b></div>').join(''):'<div class="empty">Hali amal yo‘q.</div>')+'</div>'}
@@ -1674,7 +1701,7 @@ function vHelp(){
    ['file-spreadsheet','c-xls','eMaktab faylini qanday olaman?','<p>eMaktab tizimiga kiring, kerakli sinf va fanning jurnalini Excel (.xls yoki .xlsx) qilib yuklab oling. Keyin «O‘quvchilar» qadamida «Excel fayl tanlash» ni bosing — ro‘yxat (va bor bo‘lsa ballar) o‘zi olinadi.</p>'],
    ['smartphone','c-cls','Telefonda qanday ishlayman?','<p>Telefonda «Ballar» qadami o‘zi «Bittadan» rejimida ochiladi: har o‘quvchi alohida kartada, katta tugmalar bilan. «Keyingi» tugmasi bilan navbatdagi o‘quvchiga o‘tasiz. Jadvalni ko‘rish uchun yuqoridagi «Jadval» ni bosing.</p>'],
    ['users','c-cls','Bir nechta sinf bilan qanday ishlayman?','<p>«Sinflarim» bo‘limida «Yangi sinf» ni bosing. Har sinfning BSB, CHSB va Diagnostika ro‘yxati va ballari alohida saqlanadi. Sinfni almashtirish uchun uning kartasidagi «Ochish» ni yoki «O‘quvchilar» qadamidagi sinf tugmasini bosing.</p>'],
-   ['zap','c-nj','Token nima?','<p>Ball kiritish, hisoblash va natijani ko‘rish bepul. Faylni (PDF yoki Excel) yuklab olish 1 token, Sifat tahlili PDF — 5 token. Telegram orqali birinchi kirishda 5 ta token sovg‘a qilinadi. Token tugasa, Telegramda yozasiz, to‘lovdan keyin kod olasiz va «Tokenlar» bo‘limiga kiritasiz.</p>'],
+   ['zap','c-nj','Token nima?','<p>Ball kiritish, hisoblash va natijani ko‘rish bepul. Faylni (PDF yoki Excel) yuklab olish 1 token, CHSB tahlil PDF — 2 token, Sifat tahlili PDF — 5 token. Telegram orqali birinchi kirishda 5 ta token sovg‘a qilinadi. Token tugasa, Telegramda yozasiz, to‘lovdan keyin kod olasiz va «Tokenlar» bo‘limiga kiritasiz.</p>'],
    ['shield-check','c-tg','Ma’lumotlarim qayerda saqlanadi?','<p>O‘quvchilar ismlari va ballari faqat shu kompyuterdagi brauzerda saqlanadi va serverga yuborilmaydi. Shuning uchun boshqa kompyuterda ular ko‘rinmaydi. Serverda faqat token balansingiz turadi. Begona kompyuterda ishlagan bo‘lsangiz, «Sozlamalar» dagi «Ma’lumotlarimni bu kompyuterdan o‘chirish» ni bosing.</p>']];
   return '<div class="hello"><div><h2>Qo‘l<span class="u">lanma</span></h2><p>Qisqa javoblar va video darsliklar.</p></div><span class="sp"></span><a class="btn y" href="'+YT+'" target="_blank" rel="noopener noreferrer">'+ic('circle-play')+'Video darsliklar (YouTube)</a></div>'
   +'<div class="fqk">'+G.map((g,i)=>'<details'+(i?'':' open')+'><summary>'+tile(g[0],g[1],'s')+'<span>'+g[2]+'</span><span class="pm">'+li('plus')+'</span></summary><div class="fqb">'+g[3]+'</div></details>').join('')+'</div>'
@@ -1936,6 +1963,9 @@ document.addEventListener('input',e=>{const t=e.target;
 const HBK='nj_hb';let HB=null,HBMSG=[];
 // Bo'lim hozircha yopiq («Tez kunda»): hisoblash usuli aniqlangach true qilinadi (foydalanuvchi qarori, 2026-11-13)
 const HB_OPEN=false;
+// Excel yuklash vaqtincha yopiq: formulali fayl shablonga aylanib qolmasin (foydalanuvchi qarori, 2026-11-25). Ochish: true
+const XL_OPEN=false;
+if(!XL_OPEN)['xl','xl2'].forEach(id=>{const b=document.getElementById(id);if(!b)return;b.onclick=()=>toast('Excel yuklash hozircha yopiq. PDF (jadval) yoki PDF (tahlil) dan foydalaning');b.classList.add('xlk');b.title='Excel yuklash hozircha yopiq';b.insertAdjacentHTML('beforeend','<span class="xtag">Tez kunda</span>')});
 const hbLock=()=>'<div class="card pad lockv">'+tile('lock','c-chsb','l')+'<h3>BSB va CHSB hisoboti</h3><p>Yil davomidagi BSB va CHSB natijalari: har bir sinf va fan uchun diagramma hamda umumiy jadval — bitta PDF hujjatda. eMaktab jurnalidan o‘zi hisoblanadi.</p><span class="tkn" style="font-size:13px;padding:6px 14px">'+ic('clock')+'Tez kunda</span></div>';
 function hbLoad(){if(HB)return HB;let o=null;try{o=JSON.parse(localStorage.getItem(HBK))}catch(e){}
   HB=Object.assign({title:'',year:'',teacher:'',rows:[]},o||{});if(!Array.isArray(HB.rows))HB.rows=[];return HB}
