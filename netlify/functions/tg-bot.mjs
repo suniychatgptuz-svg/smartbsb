@@ -46,10 +46,12 @@ export default async (req) => {
   if (cmd === '/yordam' || cmd === '/help') {
     return reply(m.chat.id, '❓ <b>Yordam</b>\n\n• Hisobot tayyorlash: «📊 Kabinetni ochish» → BSB yoki CHSB → 4 qadam.\n• Bot ichida yuklangan PDF shu chatga keladi.\n• Token sotib olish va savollar: @smartbsbuz\n• Hamkasblar bilan savol-javob: t.me/smartbsb\n\nBuyruqlar: /start — bosh menyu, /balans — token balansi.', menu);
   }
-  // /start va boshqa har qanday xabar -> bosh menyu
+  // /start va boshqa har qanday xabar -> bosh menyu (+ token balansi)
+  const acct = await getAcct(id).catch(() => null);
+  const bal = acct ? `💰 Balansingiz: <b>${+acct.bal || 0} token</b>` : '🎁 Birinchi kirishda <b>5 ta token sovg‘a</b>';
   return reply(
     m.chat.id,
-    `Assalomu alaykum${name ? ', ' + name : ''}! 👋\n\n<b>smartbsb.uz</b> — BSB, CHSB va Diagnostika hisobotlarini avtomatik tayyorlaydi: eMaktab jurnalidan ro‘yxat o‘zi tushadi, ballarni kiritasiz — foiz, baho va PDF tayyor.\n\n🔒 eMaktab parolingiz so‘ralmaydi.\n\nBoshlash uchun «📊 Kabinetni ochish» ni bosing.`,
+    `Assalomu alaykum${name ? ', ' + name : ''}! 👋\n\n<b>smartbsb.uz</b> — BSB, CHSB va Diagnostika hisobotlarini avtomatik tayyorlaydi: eMaktab jurnalidan ro‘yxat o‘zi tushadi, ballarni kiritasiz — foiz, baho va PDF tayyor.\n\n🔒 eMaktab parolingiz so‘ralmaydi.\n${bal}\n\nBoshlash uchun «📊 Kabinetni ochish» ni bosing.`,
     menu
   );
 };
