@@ -9,12 +9,13 @@
 //   GET  ?part=tkacct&id=<telegramId> -> bitta o'qituvchi (token tarixi bilan)
 //   POST ?part=tkgen {n, count} · tkrevoke {code} · tkgive {id, n, why}
 //   POST ?part=botsetup                -> Telegram botni shu saytga ulash (webhook, buyruqlar, menyu tugmasi)
+//   POST ?part=botoff                  -> botni uzish (webhook, buyruqlar, menyu tugmasi olib tashlanadi)
 import {APP} from './lib/admin-app.mjs';
 import {isAdmin} from './lib/admin-auth.mjs';
 import {json, readAll, store} from './lib/counter.mjs';
 import {generate, listCodes, release} from './lib/subs.mjs';
 import * as T from './lib/tokens.mjs';
-import {setup as botSetup} from './lib/bot.mjs';
+import {setup as botSetup, unhook as botUnhook} from './lib/bot.mjs';
 
 export default async (req) => {
   if (!process.env.STATS_KEY) return json({ok: false, reason: 'config'}, 500);
@@ -35,6 +36,10 @@ export default async (req) => {
   if (req.method === 'POST' && part === 'botsetup') {
     if (!process.env.BOT_TOKEN) return json({ok: false, reason: 'no_bot_token'});
     return json(await botSetup(new URL(req.url).origin));
+  }
+  if (req.method === 'POST' && part === 'botoff') {
+    if (!process.env.BOT_TOKEN) return json({ok: false, reason: 'no_bot_token'});
+    return json(await botUnhook());
   }
   if (req.method === 'POST' && part === 'gen') {
     const days = [31, 92, 366].includes(+body.days) ? +body.days : 31;
