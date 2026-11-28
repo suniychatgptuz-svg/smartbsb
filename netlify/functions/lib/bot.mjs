@@ -7,7 +7,7 @@ const BOT = () => process.env.BOT_TOKEN || '';
 export const hookSecret = () => crypto.createHmac('sha256', 'smartbsb-webhook').update(BOT()).digest('hex').slice(0, 48);
 
 export const LINKS = {
-  yt: 'https://www.youtube.com/@Smartbsbuz',
+  yt: 'https://www.youtube.com/watch?v=EtqChj_EW5I',
   grp: 'https://t.me/smartbsb',
   buy: 'https://t.me/smartbsbuz',
 };
@@ -42,4 +42,13 @@ export async function setup(origin) {
     pending: info.result ? info.result.pending_update_count : null,
     lastError: info.result ? info.result.last_error_message || '' : '',
   };
+}
+
+// Botni uzish (admin panel «Botni uzish»): xabarlar endi saytga kelmaydi, buyruqlar va menyu tugmasi olib tashlanadi.
+// PDF'ni botga yuborish (kabinet) bunga bog'liq emas — u ishlashda davom etadi.
+export async function unhook() {
+  const hook = await tg('deleteWebhook', {drop_pending_updates: true});
+  const cmds = await tg('deleteMyCommands', {});
+  const menu = await tg('setChatMenuButton', {menu_button: {type: 'default'}});
+  return {ok: !!(hook.ok && cmds.ok && menu.ok), webhook: hook.ok ? 'ok' : hook.description, commands: cmds.ok ? 'ok' : cmds.description, menu: menu.ok ? 'ok' : menu.description};
 }
