@@ -2,10 +2,19 @@
 
 Tuzilma `namuna-tahlil.md` dagi 7 bosqichga mos.
 
+## Ovoz: **Nilufar**
+
+| | |
+|---|---|
+| Nomi (loyihada) | Nilufar |
+| Model | Gemini TTS (`gemini-2.5-flash-preview-tts`) |
+| Gemini ovozi | `Aoede` (ayol, yengil va ochiq) |
+| Til | o'zbekcha |
+
 ## 1. Gemini uchun ovoz matni (shu blokni to'liq nusxalang)
 
 ```
-Style: Talk like a friendly, confident young Uzbek teacher. Speak in Uzbek, clear and energetic, medium-fast pace, short pauses between sentences, emphasize the bold-sounding key words.
+Style: Talk like Nilufar, a friendly, confident young Uzbek woman teacher. Speak in Uzbek, clear and energetic, medium-fast pace, short pauses between sentences, emphasize the bold-sounding key words.
 
 Har chorak oxirida bir xil manzara.
 BSB, CHSB, Diagnostika... va hammasi qo'lda.
